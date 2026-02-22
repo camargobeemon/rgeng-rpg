@@ -44,4 +44,3 @@ Execution:
     [10]     <-  Push ATK (10)
     [10, 5]  <-  Push 5
     [15]     <-  Execute '+' (10 + 5)
-
