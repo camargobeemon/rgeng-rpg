@@ -4,6 +4,10 @@ def tokenize(chars):
 
 def parse_lisp(text):
     tokens = tokenize(text)
+
+    if tokens.count("(") != tokens.count(")"):
+        raise SyntaxError("unbalanced parentheses")
+
     return read_from_tokens(tokens)
 
 
