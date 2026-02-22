@@ -12,7 +12,7 @@ help: ## Show this help message
 
 ## --- section test ---
 test: ## Run tests in the 'tests' directory
-	$(BIN)/python -m unittest discover -s $(TEST_DIR) -p 'test_*.py' $(FLAGS)
+	$(BIN)/python -m unittest discover -p 'test_*.py' $(FLAGS)
 
 test-fast: ## Run tests in fail-fast mode (only tests that failed in the last run)
 	$(BIN)/python -m unittest discover -s $(TEST_DIR) -f
@@ -25,7 +25,7 @@ lint: ## Run all linters
 	$(BIN)/pre-commit run --all-files
 
 coverage: ## Generate a coverage report
-	coverage run -m unittest discover -s $(TEST_DIR)
+	coverage run -m unittest discover -p 'test_*.py' -v
 	coverage report -m
 	coverage html
 
