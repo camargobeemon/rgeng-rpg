@@ -1,0 +1,22 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace      # remove trailing whitespace
+      - id: end-of-file-fixer        # ensure files end with a newline
+      - id: check-yaml               # check yaml files for parseable syntax
+      - id: check-added-large-files  # prevent adding large files
+
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.0.0
+    hooks:
+      - id: flake8                   # check python code style with flake8
+
+  - repo: local
+    hooks:
+      - id: run-tests
+        name: Run Unit Tests
+        entry: make test
+        language: system
+        types: [python]
+        pass_filenames: false

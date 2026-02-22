@@ -1,0 +1,47 @@
+==========================================================================
+                            STACK  RPG MACHINE
+==========================================================================
+
+A data-driven game engine inspired by stack machine architecture and the
+flexibility of the Lisp language.
+
+PROJECT PHILOSOPHY
+------------------
+Unlike traditional systems, StackRPG treats game rules as data flows.
+This allows balancing to be changed without touching the source code,
+just by editing formulas in Lisp.
+
+This system is built on the following premises:
+1. Simplicity (Stack Machine)
+2. Expressiveness (Lisp-style formulas)
+3. Security (TDD - Test Driven Development)
+
+STRUCTURE OF THE SYSTEM
+-------------------
+core/      : Core engine components (stack machine, formula parser, etc.)
+tests/     : Unit tests for all components
+data/      : Game data (formulas, character stats, etc.)
+
+HOW TO USE
+----------
+1. Run the initial setup to create the virtual environment..
+    $ make setup
+
+2. Install hooks for pre-commit to run tests automatically.
+    $ make install-hooks
+
+HOW TO RUN TESTS
+----------------
+The project strictly follows the TDD methodology. To run the tests:
+    $ make test
+
+EXAMPLE STACK MACHINE LOGIC
+-------------------
+Input Lisp: (+ ATK 5)
+Bytecode:  ['ATK', 5, '+']
+Execution:
+    [ ]      <-  Initial stack
+    [10]     <-  Push ATK (10)
+    [10, 5]  <-  Push 5
+    [15]     <-  Execute '+' (10 + 5)
+
