@@ -44,3 +44,14 @@ Execution:
     [10]     <-  Push ATK (10)
     [10, 5]  <-  Push 5
     [15]     <-  Execute '+' (10 + 5)
+
+ROADMAP
+-------
+- [x] Implement basic stack machine
+- [x] Create formula parser for Lisp-like syntax
+- [x] Develop unit tests for all components
+- [ ] Create a web interface for creating maps
+- [ ] Implement a simple combat system using the stack machine
+- [ ] Add support for more complex operations (e.g., conditionals, loops)
+- [ ] Optimize performance of the stack machine
+- [ ] Create a simple game demo using the engine

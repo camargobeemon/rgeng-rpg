@@ -4,6 +4,15 @@ class StackMachine:
         self.context = {}
 
     def execute(self, bytecode):
+        """
+        Execute a list of bytecode instructions.
+
+        Args:
+            bytecode (list): A list of instructions to execute.
+        Returns:
+            The result of the last executed instruction.
+        """
+
         self.stack = []
         operations = {
             "+": lambda a, b: a + b,

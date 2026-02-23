@@ -1,5 +1,5 @@
 import unittest
-from core.engine import StackMachine
+from core.stack_machine import StackMachine
 
 
 class TestStackMachine(unittest.TestCase):
