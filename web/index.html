@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor de Mapas Infinitos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="editor-shell">
+    <header class="toolbar">
+        <div class="logo">MAP_ENGINE_PRO</div>
+        <div class="tool-group">
+            <button class="tool-btn active" data-tool="pen" title="Pincel (P)">🖌️</button>
+            <button class="tool-btn" data-tool="eraser" title="Borracha (E)">🧹</button>
+            <button class="tool-btn" data-tool="fill" title="Balde de Tinta (F)">🪣</button>
+        </div>
+
+        <div id="properties">
+                <label>Nome do Mapa</label>
+                <input id="map-name" type="text" value="Dungeon 01">
+                <hr>
+            </div>
+             <div class="action-group">
+            <button onclick="saveMap()" class="btn-save">💾 Salvar (K)</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <aside class="sidebar left">
+            <h3>Objetos</h3>
+            <div id="palette" class="grid-palette"></div>
+        </aside>
+
+        <section class="canvas-container">
+            <canvas id="gameCanvas"></canvas>
+            <div class="coordinates">X: <span id="coord-x">0</span> Y: <span id="coord-y">0</span></div>
+        </section>
+
+        <aside class="sidebar right">
+            <h3>Propriedades</h3>
+
+        </aside>
+    </main>
+</div>
+    <div id="container">
+        <div id="header">
+            <span id="hud-status">Carregando...</span>
+            <button id="saveButton">Salvar Mapa (K)</button>
+        </div>
+
+        <div id="main-content">
+            <canvas id="gameCanvas"></canvas>
+            <div id="sidebar">
+                <h2>Pincel: <span id="currentBrushDisplay">#</span></h2>
+                <div id="palette">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -13,6 +13,7 @@ class StackMachine:
             The result of the last executed instruction.
         """
 
+        # TODO: divizion by zero and other edge cases
         self.stack = []
         operations = {
             "+": lambda a, b: a + b,
