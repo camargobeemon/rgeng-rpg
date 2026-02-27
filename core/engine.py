@@ -1,43 +1,48 @@
-class Engine:
-    def __init__(self, player, map_data):
-        self.player = player
-        self.map_data = [list(line) for line in map_data]
-        self.log_messages = ["Bem-vindo!"]
+from core.config import TILE_CONFIG, WELCOME_MESSAGE
 
-        self.interactions = {
-            "$": self._on_collect_treasure,
-            "+": self._on_open_door,
-        }
+
+class Engine:
+    def __init__(self, player, game_map):
+        self.player = player
+        self.map = game_map
+        self.log_messages = [WELCOME_MESSAGE]
 
     def handle_move(self, dx, dy):
         new_x, new_y = self.player.x + dx, self.player.y + dy
 
         if self._is_walkable(new_x, new_y):
-            tile = self.map_data[new_y][new_x]
+            tile = self.map.data[new_y][new_x]
 
-            if tile in self.interactions:
-                self.interactions[tile](new_x, new_y)
+            if tile not in TILE_CONFIG.keys():
+                self.log_messages.append(
+                    f"Você não pode andar sobre o tile '{tile}'",
+                )
+                return
 
-            if self._is_walkable(new_x, new_y):
-                self.player.x, self.player.y = new_x, new_y
+            action = TILE_CONFIG[tile].get("action")
+            if action and hasattr(self, action):
+                if getattr(self, action)(new_x, new_y) is False:
+                    return
+
+            self.player.x, self.player.y = new_x, new_y
 
     def _is_walkable(self, x, y):
         return (
-            0 <= y < len(self.map_data)
-            and 0 <= x < len(self.map_data[y])
-            and self.map_data[y][x] != "#"
+            0 <= y < len(self.map.data)
+            and 0 <= x < len(self.map.data[y])
+            and self.map.data[y][x] != "#"
         )
 
-    def _check_interactable(self, x, y):
-        char = self.map_data[y][x]
-        if char == "$":
-            self.log_messages.append("Voce encontrou um tesouro!")
-
-    def _on_collect_treasure(self, x, y):
+    def collect_treasure(self, x, y):
         self.player.inventory.append("Tesouro")
-        self.map_data[y][x] = "."
-        self.log_messages.append("Você coletou um tesouro brilhante!")
+        self.map.data[y][x] = "."
+        self.log_messages.append(TILE_CONFIG["$"]["action_message"])
 
-    def _on_open_door(self, x, y):
-        self.map_data[y][x] = "/"
-        self.log_messages.append("Você abriu uma porta pesada.")
+    def open_locked_door(self, x, y):
+        if "Chave" in self.player.inventory:
+            self.player.inventory.remove("Chave")
+            self.map.data[y][x] = "/"
+            self.log_messages.append(TILE_CONFIG["+"]["action_message"])
+        else:
+            self.log_messages.append(TILE_CONFIG["+"]["locked_message"])
+            return False

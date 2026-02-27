@@ -2,7 +2,7 @@ import json
 import tcod
 from core.input_handler import InputHandler
 from core.repository import LocalRepository
-from core.models import Player
+from core.models import Player, Map
 from core.engine import Engine
 from core.render import Renderer
 
@@ -12,10 +12,18 @@ TITLE = "Meu Roguelike"
 
 
 def main():
-    map_repo = LocalRepository(base_path="maps", ext="txt")
+    original_map_repo = LocalRepository(base_path="maps", ext="txt")
+    map_repo = LocalRepository(base_path="saves", ext="json")
     player_repo = LocalRepository(base_path="saves", ext="json")
 
-    map_data = map_repo.load("space")
+    map_raw = map_repo.load("map_save")
+    if map_raw:
+        map_dict = json.loads(map_raw)
+        game_map = Map.from_dict(map_dict)
+    else:
+        map_lines = original_map_repo.load("space")
+        game_map = Map.from_lines(map_lines)
+
     player_raw = player_repo.load("player_save")
 
     player_data = (
@@ -25,7 +33,7 @@ def main():
     )
 
     player = Player.from_dict(player_data)
-    engine = Engine(player, map_data)
+    engine = Engine(player, game_map)
 
     handler = InputHandler(engine, player_repo, map_repo)
 

@@ -1,3 +1,5 @@
+from core.config import TILE_CONFIG, PLAYER_CONFIG
+
 SCREEN_WIDTH = 80
 SCREEN_HEIGHT = 50
 
@@ -6,7 +8,14 @@ class Renderer:
     def _render_status(console, engine):
         header_x = 0
         header_y = 0
-        console.draw_frame(header_x, header_y, SCREEN_WIDTH, 3, title="Status")
+        height = 3
+        console.draw_frame(
+            header_x,
+            header_y,
+            SCREEN_WIDTH,
+            height,
+            title="Status",
+        )
 
         hp = f"HP: {engine.player.hp}/{engine.player.max_hp}"
         position = f"x/y: ({engine.player.x}, {engine.player.y})"
@@ -14,15 +23,15 @@ class Renderer:
         console.print(
             header_x + 1,
             header_y + 1,
-            f"HP: {hp} | x/y: {position}",
+            f"{hp} | {position}",
         )
 
     def _render_player(console, engine):
         console.print(
             engine.player.x + 2,
             engine.player.y + 4,
-            "@",
-            fg=(0, 255, 0),
+            PLAYER_CONFIG["symbol"],
+            fg=PLAYER_CONFIG["color"],
         )
 
     def _render_commands(console):
@@ -52,13 +61,10 @@ class Renderer:
         console.clear()
 
         # Renderiza Mapa
-        for y, line in enumerate(engine.map_data):
+        for y, line in enumerate(engine.map.data):
             for x, char in enumerate(line):
-                color = (255, 255, 255)
-                if char == ".":
-                    color = (50, 50, 50)
-                elif char == "$":
-                    color = (255, 215, 0)
+                # Obter cor da configuração, com fallback para branco
+                color = TILE_CONFIG.get(char, {}).get("color", (255, 255, 255))
                 console.print(x + 2, y + 4, char, fg=color)
 
         # Renderiza Jogador

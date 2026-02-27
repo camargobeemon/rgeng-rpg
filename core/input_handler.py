@@ -3,9 +3,10 @@ import tcod.event
 
 
 class InputHandler:
-    def __init__(self, engine, player_repo):
+    def __init__(self, engine, player_repo, map_repo):
         self.engine = engine
         self.player_repo = player_repo
+        self.map_repo = map_repo
 
     def handle_event(self, event: tcod.event.Event):
         if isinstance(event, tcod.event.Quit):
@@ -52,6 +53,12 @@ class InputHandler:
             self._handle_system(key)
 
     def _save_game(self):
-        data = json.dumps(self.engine.player.to_dict())
-        self.player_repo.save("player_save", data)
+        # Salva o player
+        player_data = json.dumps(self.engine.player.to_dict())
+        self.player_repo.save("player_save", player_data)
+
+        # Salva o mapa
+        map_data = json.dumps(self.engine.map.to_dict())
+        self.map_repo.save("map_save", map_data)
+
         self.engine.log_messages.append("Jogo salvo!")
